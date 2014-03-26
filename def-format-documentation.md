@@ -1,6 +1,3 @@
-Tetrapod .def format
-====================
-
 This is a line oriented format.  Upon each line there can be
 directives, tags, and comments.
 
