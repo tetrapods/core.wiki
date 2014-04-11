@@ -6,7 +6,7 @@ In a tetrapod cluster, we run a set of the core tetrapod services, and a set of 
 
 A tetrapod service is a special core service that manages services in the system, provides message routing, distributed services, and load balancing of client connections.
 
-Application Services define their contracts in a [simple language]([def-format-documentation]) (much like Thrift or ProtocolBuffers), and all tetrapod code-generates all of the marshalling and dispatching for all the targeting languages and platforms. As a service author, you need only define your RPC and Messages, and implement the RPC handlers, and message triggers. 
+Application Services define their contracts in a [simple language](def-format-documentation) (much like Thrift or ProtocolBuffers), and all tetrapod code-generates all of the marshalling and dispatching for all the targeting languages and platforms. As a service author, you need only define your RPC and Messages, and implement the RPC handlers, and message triggers. 
 
 
 ### Service States
