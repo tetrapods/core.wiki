@@ -1,5 +1,3 @@
-# Services
-
 A service is a process with a defined contract consisting of RPC calls and publications. Typically, it manages a narrow set of domain specific functionality and state. Martin Fowler has an excellent description of [Microservices](http://martinfowler.com/articles/microservices.html) that well worth reading.
 
 In a tetrapod cluster, we run a set of the core tetrapod services, and a set of our application services that communicate with one another over TCP/IP Sockets.
@@ -19,7 +17,7 @@ Services have a number of status states, all of which define limitations on thei
 ####RUNNING
    The running state is the nominal available state of a service. It is active and processing requests.
 
-###PAUSED
+####PAUSED
    The service has been manually paused by an administrator. In the paused state, a service should gracefully discontinue service. It will not be forwarded new requests, but should wrap up handling any ongoing work. This is typically used for gracefully retiring a service when decommissioning or upgrading the service.
 
 ####BUSY
