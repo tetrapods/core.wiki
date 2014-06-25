@@ -140,6 +140,9 @@ java package PACKAGENAME
 java outdir SOURCEDIR
    * specifies that if compiled for Java the root is the source tree is SOURCEDIR
 
+javascript out FILENAME
+   * specifies that a (single) javascript protocol definition file is to be saved to FILENAME
+
 service NAME @version(V)
   * service with name of NAME and version of V
   * tags: can have @id, @web (see tags)
