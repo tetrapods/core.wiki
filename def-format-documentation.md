@@ -59,9 +59,13 @@ The currently used tags are:
 * @version(N)  : sets the version to N.  Required for services
 * @web(NAME)
   * on a service, turns on web routing with NAME as a prefix to all routes
-  * on a request, turns on web routing with service refix + NAME being the name of the route
+  * on a request, turns on web routing with service refix + NAME being the name of the route.  May be deprecated.
   * on a field, sets the field's name to NAME for json web serialization (default is the field name)
 * @noweb : on a field, marks it as being left out of the json serialization, means it will be at default
+* @sensitive : field data is left out of default logging, being replaced by ~
+* @authToken : for protected requests, sets the field which encodes the authentication.  If not given assumes there is a field call authToken
+* @authId : for protected requests, sets the field which encodes the accountId used for authentiction.  If not given assumes there is a field called accountId.
+* @webapi : can only be attached to a constant string.  marks that string as a route that will be delivered to the generic route handler for this service.  Is an alternative to using @web() on a request name.  Using @webapi sends full headers, params, and body to the generic handler, and so is required when integrating with an external service (eg github webhooks) where you want to capture data with its own format.
 
 directives
 ----------
