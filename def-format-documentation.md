@@ -3,19 +3,19 @@ directives, tags, and comments.
 
       # example
       java package io.tetrapod.protocol.sample
-      java outdir src
-      
+      java outdir "../src"
+      javascript out "../webContent/protocol/sample.js"
+
       service Sample @version(1) @id(999)
       default security protected 
       
       const int GLOBAL_CONST = 42
+      error USER_UNKNOWN, WRONG_PASSWORD
       
       // A simple password based login
       public request Login 
-         1: string username  // username
-         2: string password  // password .. should never be sent over plaintext socket
-
-         error USER_UNKNOWN, WRONG_PASSWORD
+         1: string username            
+         2: string password @sensitive // won't appear in logging statements
          
       public response Login
          1: int accountId
