@@ -17,6 +17,9 @@ Services have a number of status states, all of which define limitations on thei
 ####RUNNING
    The running state is the nominal available state of a service. It is active and processing requests.
 
+####PASSIVE
+   The running state of an active/passive service in passive mode.  A service in passive mode is not servicing requests but is standing by and ready to go into RUNNING if the active service of its type is killed or paused.
+
 ####PAUSED
    The service has been manually paused by an administrator. In the paused state, a service should gracefully discontinue service. It will not be forwarded new requests, but should wrap up handling any ongoing work. This is typically used for gracefully retiring a service when decommissioning or upgrading the service.
 
