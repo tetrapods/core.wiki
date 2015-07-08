@@ -146,17 +146,20 @@ enum TYPE ENUMNAME.NAME = DEFAULT
 flag TYPE FLAGNAME.NAME = DEFAULT
   * Specifies a bitmask flag constant. Flags can be ints or longs.  FLAGNAME can then
     appear in structs and classes.  They are transmitted over the wire as their base type but their
-    in memory representation may be richer.  For example you can do:
+    in memory representation may be richer.
+  * In Java instance variables of transmitted structs are of the FLAGNAME type and never null (they default
+    to everything unset).  In Javascript instance variables of transmitted structs are just the bast type 
+    (int or long) and you need to manually convert them to use the richer api.  Examples:
 ```
 Java: 
-  FLAGNAME flags = FLAGNAME.on(0);
+  FLAGNAME flags = someRequest.flags; // or FLAGNAME.on(someRequest.flags.value);
   flags.set(FLAGNAME.name1|FLAGNAME.name2);
   flags.unset(FLAGNAME.name2);
   System.out.println(flags.isAllSet(FLAGNAME.name1 | FLAGNAME.name2)); // false
 
 Javascript: 
   var flagsConst = server.consts[CONTRACTNAME].FLAGNAME;
-  var flags = flagsConst.on(0);
+  var flags = flagsConst.on(someRequest.flags);
   flags.set(flagsConst.name1|flagsConsts.name2);
   flags.unset(flagsConst.name2);
   console.log(flags.isAllSet(flagsConst.name1|flagsConst.name2); // false
