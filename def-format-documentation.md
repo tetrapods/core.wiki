@@ -148,7 +148,18 @@ flag TYPE FLAGNAME.NAME = DEFAULT
     appear in structs and classes.  They are transmitted over the wire as their base type but their
     in memory representation may be richer.  For example you can do:
 ```
-FLAGNAME.on(0).set(FLAGNAME.name1|FLAGNAME.name2).unset(FLAGNAME.name2).isAllSet(FLAGNAME.name1 | FLAGNAME.name2)
+Java: 
+  FLAGNAME flags = FLAGNAME.on(0);
+  flags.set(FLAGNAME.name1|FLAGNAME.name2);
+  flags.unset(FLAGNAME.name2);
+  System.out.println(flags.isAllSet(FLAGNAME.name1 | FLAGNAME.name2)); // false
+
+Javascript: 
+  var flagsConst = server.consts[CONTRACTNAME].FLAGNAME;
+  var flags = flagsConst.on(0);
+  flags.set(flagsConst.name1|flagsConsts.name2);
+  flags.unset(flagsConst.name2);
+  console.log(flags.isAllSet(flagsConst.name1|flagsConst.name2); // false
 ```
 
 error NAME = DEFAULT
