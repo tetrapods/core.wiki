@@ -11,15 +11,25 @@ directives, tags, and comments.
       
       const int GLOBAL_CONST = 42
       error USER_UNKNOWN, WRONG_PASSWORD
-      
+
+      enum int LoginType.LOCAL    = 1
+      enum int LoginType.EXTERNAL = 2
+      enum int LoginType.ADMIN    = 3
+
+      flag int UserFlags.ADMIN   = 1
+      flag int UserFlags.SYSTEM  = 2
+      flag int UserFlags.BANNED  = 4
+            
       // A simple password based login
       public request Login 
          1: string username            
          2: string password @sensitive // won't appear in logging statements
+         3: LoginType loginType
          
       public response Login
          1: int accountId
          2: string authToken
+         3: UserFlags flags
          
       internal message Users.Update
          1: int accountId
@@ -46,10 +56,10 @@ idea is that becomes the in-code comment for the generated element.
 tags
 ----
 
-Tags are used for a number of miscellanious directive-level features.
+Tags are used for a number of miscellaneous directive-level features.
 Their general format is 
 
-* @tagname("comma", "seperated", "list")
+* @tagname("comma", "separated", "list")
 * the comma-separated list is optional
 * the elements of the list do not need to be quoted if they are just 
   numbers and letters
@@ -76,7 +86,7 @@ There are quite a few directives although they have just a few groups.
   
   * the field messages define instance fields and consts
   
-  * miscellanious one-off directives to pass options to the language processors
+  * miscellaneous one-off directives to pass options to the language processors
     and do overall configuration 
 
    
@@ -119,10 +129,27 @@ TYPES
   * collections: append [] to the type to make it an array, or <list> to make it a
     list.  The wire format is the same for both, it's up to the language if there is
     a difference (in Java a list a List type)
+
+const directives
+----------------
    
 const TYPE NAME = DEFAULT
   * Specifies a constant.  Not specifying a default will not cause an error in the code
     generator but will in the compiled code fo most languages
+
+enum TYPE ENUMNAME.NAME = DEFAULT
+  * Specifies a enumeration constant. Enums can be ints, longs, or strings.  ENUMNAME can then
+    appear in structs and classes.  They are transmitted over the wire as their base type but their
+    in memory representation may be richer.  For example in Java they are implemented as native
+    Java enums.
+
+flag TYPE FLAGNAME.NAME = DEFAULT
+  * Specifies a bitmask flag constant. Flags can be ints or longs.  FLAGNAME can then
+    appear in structs and classes.  They are transmitted over the wire as their base type but their
+    in memory representation may be richer.  For example you can do:
+```
+FLAGNAME.on(0).set(FLAGNAME.name1|FLAGNAME.name2).unset(FLAGNAME.name2).isAllSet(FLAGNAME.name1 | FLAGNAME.name2)
+```
 
 error NAME = DEFAULT
   * specifies an error with a specific error code
