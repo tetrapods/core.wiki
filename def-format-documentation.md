@@ -160,9 +160,11 @@ Java:
 Javascript: 
   var flagsConst = server.consts[CONTRACTNAME].FLAGNAME;
   var flags = flagsConst.on(someRequest.flags);
-  flags.set(flagsConst.name1|flagsConsts.name2);
+  flags.set(flagsConst.name1|flagsConsts.name2); 
+  // OR you can use strings of the const names to specify the consts, eg:
+  flags.set("name1", "name2"); 
   flags.unset(flagsConst.name2);
-  console.log(flags.isAllSet(flagsConst.name1|flagsConst.name2); // false
+  console.log(flags.isAllSet(flagsConst.name1|flagsConst.name2)); // false
 ```
 
 error NAME = DEFAULT
